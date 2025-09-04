@@ -1,9 +1,18 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Shield, Key, Users, TrendingUp, Clock, CheckCircle, Phone, Mail, MapPin } from "lucide-react";
+import { Shield, Key, Users, TrendingUp, Clock, CheckCircle, Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import heroImage from "@/assets/hero-security.jpg";
 import benefitsImage from "@/assets/benefits-image.jpg";
+import fingerprintReader from "@/assets/fingerprint-reader.jpg";
+import magneticLock from "@/assets/magnetic-lock.jpg";
+import zlBracket from "@/assets/zl-bracket.jpg";
+import psu from "@/assets/psu.jpg";
+import battery from "@/assets/battery.jpg";
+import cable from "@/assets/cable.jpg";
+import breakGlass from "@/assets/break-glass.jpg";
+import doorOverride from "@/assets/door-override.jpg";
+import rfidCards from "@/assets/rfid-cards.jpg";
 
 const Index = () => {
   const benefits = [
@@ -35,17 +44,19 @@ const Index = () => {
   ];
 
   const products = [
-    { item: "Fingerprint Reader", price: "20,000" },
-    { item: "Magnetic Lock", price: "4,500" },
-    { item: "ZL Bracket", price: "2,500" },
-    { item: "PSU (Power Supply Unit)", price: "3,000" },
-    { item: "Battery", price: "2,500" },
-    { item: "Cable", price: "2,500" },
-    { item: "Break Glass", price: "1,500" },
-    { item: "Door Override", price: "2,000" },
-    { item: "RFID Cards (each)", price: "300" },
-    { item: "Labour & Installation", price: "10,000" }
+    { item: "Fingerprint Reader", price: "20,000", image: fingerprintReader },
+    { item: "Magnetic Lock", price: "4,500", image: magneticLock },
+    { item: "ZL Bracket", price: "2,500", image: zlBracket },
+    { item: "PSU (Power Supply Unit)", price: "3,000", image: psu },
+    { item: "Battery", price: "2,500", image: battery },
+    { item: "Cable", price: "2,500", image: cable },
+    { item: "Break Glass", price: "1,500", image: breakGlass },
+    { item: "Door Override", price: "2,000", image: doorOverride },
+    { item: "RFID Cards (each)", price: "300", image: rfidCards }
   ];
+
+  const whatsappNumber = "254700000000"; // Replace with actual WhatsApp number
+  const whatsappMessage = "Hi Nexora, I'm interested in getting a free consultation for access control systems for my property. Please get in touch!";
 
   return (
     <div className="min-h-screen bg-background">
@@ -79,7 +90,13 @@ const Index = () => {
                 Transform your apartments and rental properties with cutting-edge RFID and fingerprint access control systems. Enhance security while providing unmatched convenience for your tenants.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" variant="secondary" className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 shadow-medium">
+                <Button 
+                  size="lg" 
+                  variant="secondary" 
+                  className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 shadow-medium"
+                  onClick={() => window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`, '_blank')}
+                >
+                  <MessageCircle className="h-5 w-5 mr-2" />
                   Get Free Consultation
                 </Button>
                 <Button size="lg" variant="outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
@@ -199,13 +216,36 @@ const Index = () => {
                   <tbody>
                     {products.map((product, index) => (
                       <tr key={index} className="border-b border-border hover:bg-accent/30 transition-colors">
-                        <td className="p-4">{product.item}</td>
+                        <td className="p-4">
+                          <div className="flex items-center space-x-4">
+                            <img 
+                              src={product.image} 
+                              alt={product.item} 
+                              className="w-16 h-16 object-cover rounded-lg border border-border"
+                            />
+                            <span className="font-medium">{product.item}</span>
+                          </div>
+                        </td>
                         <td className="p-4 text-right font-semibold">{product.price}</td>
                       </tr>
                     ))}
                     <tr className="bg-accent font-semibold text-lg">
-                      <td className="p-4">Total System Cost</td>
-                      <td className="p-4 text-right text-trust-blue">48,300</td>
+                      <td className="p-4">
+                        <div className="flex items-center space-x-4">
+                          <div className="w-16 h-16"></div>
+                          <span>Labour & Installation</span>
+                        </div>
+                      </td>
+                      <td className="p-4 text-right">10,000</td>
+                    </tr>
+                    <tr className="bg-gradient-primary text-primary-foreground font-bold text-xl">
+                      <td className="p-4">
+                        <div className="flex items-center space-x-4">
+                          <div className="w-16 h-16"></div>
+                          <span>Total System Cost</span>
+                        </div>
+                      </td>
+                      <td className="p-4 text-right">48,300</td>
                     </tr>
                   </tbody>
                 </table>
@@ -214,7 +254,12 @@ const Index = () => {
           </Card>
 
           <div className="text-center mt-8">
-            <Button size="lg" className="bg-gradient-primary shadow-medium">
+            <Button 
+              size="lg" 
+              className="bg-gradient-primary shadow-medium"
+              onClick={() => window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hi Nexora, I need a detailed quotation for the complete access control system. Please send me more information about pricing and installation.")}`, '_blank')}
+            >
+              <MessageCircle className="h-5 w-5 mr-2" />
               Request Detailed Quotation
             </Button>
           </div>
@@ -260,7 +305,13 @@ const Index = () => {
           </div>
 
           <div className="text-center mt-12">
-            <Button size="lg" variant="secondary" className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 shadow-medium">
+            <Button 
+              size="lg" 
+              variant="secondary" 
+              className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 shadow-medium"
+              onClick={() => window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`, '_blank')}
+            >
+              <MessageCircle className="h-5 w-5 mr-2" />
               Schedule Free Consultation
             </Button>
           </div>
