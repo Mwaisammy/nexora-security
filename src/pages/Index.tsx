@@ -25,6 +25,7 @@ import breakGlass from "@/assets/break-glass.jpg";
 import doorOverride from "@/assets/door-exit.jpeg";
 import rfidCards from "@/assets/rfid-cards.jpg";
 import whatsapp from "../assets/whatsapp-nobg.png";
+import { Link } from "react-router-dom";
 
 const Index = () => {
   const benefits = [
@@ -79,28 +80,30 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="bg-gradient-hero text-primary-foreground py-4 shadow-medium">
+      <header className="bg-gradient-hero sticky top-0 z-50 text-primary-foreground py-4 shadow-medium">
         <div className="container mx-auto px-4 flex justify-between items-center">
-          <div className="flex items-center space-x-2">
-            <Shield className="h-8 w-8" />
-            <span className="text-2xl font-bold">NEXORA</span>
-          </div>
+          <a href={"/"}>
+            <div className="flex items-center space-x-2">
+              <Shield className="h-8 w-8" />
+              <span className="text-2xl font-bold">NEXORA SECURITY</span>
+            </div>
+          </a>
           <nav className="hidden md:flex space-x-6">
             <a
               href="#benefits"
-              className="hover:text-primary-glow transition-colors"
+              className="hover:text-gray-900 transition-colors"
             >
               Benefits
             </a>
             <a
               href="#pricing"
-              className="hover:text-primary-glow transition-colors"
+              className="hover:text-gray-900 transition-colors"
             >
               Pricing
             </a>
             <a
               href="#contact"
-              className="hover:text-primary-glow transition-colors"
+              className="hover:text-gray-900 transition-colors"
             >
               Contact
             </a>
@@ -150,7 +153,7 @@ const Index = () => {
                   variant="outline"
                   className="bg-black/30  hover:bg-black/50 hover:text-white"
                 >
-                  View Pricing
+                  <a href={"#pricing"}>View Pricing</a>
                 </Button>
               </div>
             </div>
@@ -356,15 +359,15 @@ const Index = () => {
           <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             <Card className="bg-primary-foreground/10 border-primary-foreground/20 text-center">
               <CardContent className="p-6">
-                <Phone className="h-8 w-8 mx-auto mb-4 text-primary-glow" />
+                <Phone className="h-8 w-8 mx-auto mb-4 text-white" />
                 <h3 className="font-semibold mb-2">Call Us</h3>
-                <p className="text-primary-foreground/90">+254 XXX XXX XXX</p>
+                <p className="text-primary-foreground/90">+254115 452 087</p>
               </CardContent>
             </Card>
 
             <Card className="bg-primary-foreground/10 border-primary-foreground/20 text-center">
               <CardContent className="p-6">
-                <Mail className="h-8 w-8 mx-auto mb-4 text-primary-glow" />
+                <Mail className="h-8 w-8 mx-auto mb-4 text-white" />
                 <h3 className="font-semibold mb-2">Email Us</h3>
                 <p className="text-primary-foreground/90">info@nexora.co.ke</p>
               </CardContent>
@@ -372,7 +375,7 @@ const Index = () => {
 
             <Card className="bg-primary-foreground/10 border-primary-foreground/20 text-center">
               <CardContent className="p-6">
-                <MapPin className="h-8 w-8 mx-auto mb-4 text-primary-glow" />
+                <MapPin className="h-8 w-8 mx-auto mb-4 text-white" />
                 <h3 className="font-semibold mb-2">Visit Us</h3>
                 <p className="text-primary-foreground/90">Nairobi, Kenya</p>
               </CardContent>
@@ -383,7 +386,7 @@ const Index = () => {
             <Button
               size="lg"
               variant="secondary"
-              className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 shadow-medium"
+              className="bg-emerald-500 text-white hover:bg-emerald/90 shadow-medium"
               onClick={() =>
                 window.open(
                   `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
@@ -393,7 +396,7 @@ const Index = () => {
                 )
               }
             >
-              <MessageCircle className="h-5 w-5 mr-2" />
+              <img src={whatsapp} className="h-6 w-6" alt="whats-app" />
               Schedule Free Consultation
             </Button>
           </div>
@@ -406,11 +409,11 @@ const Index = () => {
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="flex items-center space-x-2 mb-4 md:mb-0">
               <Shield className="h-6 w-6" />
-              <span className="text-xl font-bold">NEXORA</span>
+              <span className="text-xl font-bold">NEXORA SECURITY</span>
             </div>
             <p className="text-background/80 text-sm">
-              © 2024 Nexora. Professional RFID & Fingerprint Access Control
-              Solutions.
+              © 2025 Nexora Security. Professional RFID & Fingerprint Access
+              Control Solutions.
             </p>
           </div>
         </div>
